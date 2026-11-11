@@ -1,0 +1,72 @@
+[
+  {
+    "file": "assets/img/jacquard-loom.jpg",
+    "media": "image",
+    "ref": "commons:79746138",
+    "title": "A Jacquard loom showing information punchcards, National Museum of Scotland",
+    "creator": "Stephencdickson",
+    "creatorUrl": null,
+    "date": "2019-06-16",
+    "license": "CC BY-SA 4.0",
+    "licenseCode": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg",
+    "via": "Wikimedia Commons",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg/1920px-A_Jacquard_loom_showing_information_punchcards%2C_National_Museum_of_Scotland.jpg",
+    "width": 1920,
+    "height": 1278,
+    "bytes": 745157,
+    "credit": "\"A Jacquard loom showing information punchcards, National Museum of Scotland\" by Stephencdickson, CC BY-SA 4.0, via Wikimedia Commons",
+    "notes": [
+      "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+    ],
+    "saved": "2026-11-03T06:46:42.290Z"
+  },
+  {
+    "file": "assets/img/nevada-county-map-1880.jpg",
+    "media": "image",
+    "ref": "commons:71526742",
+    "title": "Map of Nevada County, California LOC 2012592095",
+    "creator": "Hartwell, J. G.; Galloway Litho. Co.",
+    "creatorUrl": null,
+    "date": "1880",
+    "license": "public domain",
+    "licenseCode": "pd",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "creditRequired": false,
+    "page": "https://commons.wikimedia.org/wiki/File:Map_of_Nevada_County,_California_LOC_2012592095.jpg",
+    "via": "Wikimedia Commons",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Map_of_Nevada_County%2C_California_LOC_2012592095.jpg/1920px-Map_of_Nevada_County%2C_California_LOC_2012592095.jpg",
+    "width": 1920,
+    "height": 1290,
+    "bytes": 783855,
+    "credit": "\"Map of Nevada County, California LOC 2012592095\" by Hartwell, J. G.; Galloway Litho. Co., public domain, via Wikimedia Commons",
+    "notes": [],
+    "saved": "2026-11-03T06:46:50.595Z"
+  },
+  {
+    "file": "assets/img/card-catalog.jpg",
+    "media": "image",
+    "ref": "commons:483741",
+    "title": "Schlagwortkatalog",
+    "creator": "Dr. Marcus Gossler",
+    "creatorUrl": null,
+    "date": "2005-12-29",
+    "license": "CC BY-SA 3.0",
+    "licenseCode": "by-sa",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "creditRequired": true,
+    "page": "https://commons.wikimedia.org/wiki/File:Schlagwortkatalog.jpg",
+    "via": "Wikimedia Commons",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Schlagwortkatalog.jpg/1920px-Schlagwortkatalog.jpg",
+    "width": 1920,
+    "height": 1624,
+    "bytes": 488336,
+    "credit": "\"Schlagwortkatalog\" by Dr. Marcus Gossler, CC BY-SA 3.0, via Wikimedia Commons",
+    "notes": [
+      "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+    ],
+    "saved": "2026-11-03T06:47:09.392Z"
+  }
+]

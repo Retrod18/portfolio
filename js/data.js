@@ -1,73 +1,49 @@
-/* Single source of truth for the portfolio. Every widget (sections, skill space,
-   resume RAG, command palette) reads from here, so edit content in one place. */
+/* Single source of truth for the portfolio. The sections, the sky on the stage and the
+   resume search all read from here, so edit content in one place. */
 window.PORTFOLIO = {
   name: 'Dhruv Sharma',
-  role: 'AI/ML Engineer',
-  focus: ['Generative AI', 'LLM & RAG Systems', 'AI Agents'],
+  role: 'AI/ML engineer',
   location: 'Delhi, India',
   timezone: 'Asia/Kolkata',
   email: 'dhruvsharma292005@gmail.com',
   linkedin: 'https://www.linkedin.com/in/dhruvsharma29/',
   github: 'https://github.com/Retrod18',
   resume: 'assets/Dhruv_Sharma_Resume.pdf',
-  status: 'Open to AI/ML roles',
 
-  summary:
-    'AI/ML Engineer specializing in generative AI and LLM applications, with hands-on experience building RAG pipelines, autonomous AI agents, and production-ready systems using Python, LangChain, MCP, and FastAPI.',
-
-  streamLines: [
-    'I build RAG pipelines that answer straight from your documents.',
-    'I ship autonomous agents with LangChain + MCP.',
-    'I evaluate LLMs until their answers hold up.',
-    'I turn raw data into LLM-ready pipelines.'
-  ],
-
-  metrics: [
-    { value: 15, suffix: '%', label: 'efficiency gain from LLM-integrated pipelines' },
-    { value: 25, suffix: '%', label: 'less manual effort via automated preprocessing' },
-    { value: 30, suffix: '%', label: 'faster dev cycles with AutoML Pipeline' },
-    { value: 50, suffix: 'k+', label: 'records used to fine-tune BERT models' },
-    { value: 200, prefix: '<', suffix: 'ms', label: 'recommendation latency on Bookwise ML' }
-  ],
+  // Shown on the right-hand stage as each section arrives. `sky` means the live star chart.
+  stage: {
+    hero: { sky: true, caption: 'Polaris, the pole star. In Sanskrit, Dhruva: the one star that does not move.' },
+    work: { project: true },
+    experience: { img: 'assets/img/jantar-mantar-1955.jpg', alt: 'Jantar Mantar in Delhi in 1955, seen from the top of the great sundial: two round observatory buildings among palm trees, a man walking down the steps.', caption: 'Jantar Mantar, Delhi, photographed by Madan Mahatta in 1955.' },
+    ask: { sky: true, caption: 'Every star here is a passage of my resume. Ask, and the nearest ones light up.' },
+    stack: { sky: true, caption: 'Skills as stars, grouped into six constellations. Open a group to draw it.' },
+    numbers: { img: 'assets/img/samrat-yantra-mono.jpg', alt: 'The stone wall of the Samrat Yantra sundial at Jantar Mantar, Delhi, with a curved staircase beside it.', caption: 'Samrat Yantra, the great sundial at Jantar Mantar, Delhi.' },
+    about: { img: 'assets/img/ursa-minor-chart.jpg', alt: 'A hand-coloured 1825 star card of Draco and Ursa Minor; the tip of the little bear\'s tail is labelled the Polar Star.', caption: 'Draco and Ursa Minor, Urania\'s Mirror, 1825. The bright star at the tip of the tail is the pole star.' }
+  },
 
   experience: [
     {
       id: 'handshake',
-      role: 'AI Trainer',
       org: 'Handshake AI',
-      note: 'Project Dynamo',
-      period: 'Jul 2026 — Aug 2026',
-      trace: [
-        ['thought', 'Can LLM answers be trusted on complex, multi-step reasoning?'],
-        ['action', 'Evaluated LLM-generated responses for factual consistency, instruction adherence and output quality against structured guidelines.'],
-        ['observation', 'Human-in-the-loop feedback and prompt engineering surfaced failure modes and strengthened reliability, reasoning accuracy and response quality.']
-      ],
+      role: 'AI Trainer, Project Dynamo',
+      period: 'Jul – Aug 2026',
+      text: 'Evaluated LLM responses on complex reasoning tasks for factual consistency, instruction adherence and output quality, against structured guidelines. Used human-in-the-loop feedback and prompt engineering to find failure modes and make the model\'s answers more reliable.',
       skills: ['LLM Evaluation', 'Prompt Engineering', 'LLMs', 'Generative AI']
     },
     {
       id: 'drdo',
-      role: 'AI/ML Engineer Intern',
       org: 'DRDO',
-      note: 'Defence Research & Development Organisation',
-      period: 'Jan 2026 — Mar 2026',
-      trace: [
-        ['thought', 'Apply generative AI and deep learning to complex engineering problems in a high-impact R&D setting.'],
-        ['action', 'Architected and deployed LLM-powered RAG pipelines and autonomous agent systems with LangChain and MCP.'],
-        ['observation', 'Agents handling multi-step reasoning and document retrieval, with full-lifecycle exposure from applied research to cloud deployment.']
-      ],
+      role: 'AI/ML Engineer Intern, Defence Research & Development Organisation',
+      period: 'Jan – Mar 2026',
+      text: 'Architected and deployed LLM-powered RAG pipelines and autonomous agent systems for complex engineering problems. Built agents with LangChain and MCP for multi-step reasoning and document retrieval, from applied research through to cloud deployment.',
       skills: ['RAG Pipelines', 'AI Agents', 'LangChain', 'MCP', 'LLMs', 'Generative AI', 'Deep Learning', 'Python']
     },
     {
       id: 'renu',
-      role: 'Lead Data Science Intern',
       org: 'Renu Sharma Foundation',
-      note: 'Data science for resource optimisation',
-      period: 'Aug 2025 — Oct 2025',
-      trace: [
-        ['thought', 'Use data to optimise how resources are allocated.'],
-        ['action', 'Engineered LLM-integrated data pipelines in modular, reusable Python; fine-tuned BERT-based NLP models with TensorFlow and Scikit-learn on 50,000+ records.'],
-        ['observation', '15% efficiency gain, and 25% less manual effort after automating preprocessing workflows.']
-      ],
+      role: 'Lead Data Science Intern',
+      period: 'Aug – Oct 2025',
+      text: 'Engineered LLM-integrated data pipelines for resource optimisation in modular, reusable Python, for a 15% efficiency gain. Fine-tuned BERT-based NLP models with TensorFlow and Scikit-learn on more than 50,000 records, and automated the preprocessing, cutting manual effort by 25%.',
       skills: ['Python', 'Pandas', 'LLMs', 'BERT/GPT Fine-tuning', 'TensorFlow', 'Scikit-learn', 'NLP']
     }
   ],
@@ -76,42 +52,71 @@ window.PORTFOLIO = {
     {
       id: 'docusense',
       name: 'DocuSense AI',
-      kind: 'RAG-Powered Document Intelligence Platform',
-      date: 'Jan 2026',
-      blurb: 'Full-stack RAG for context-aware Q&A across PDF, DOCX and TXT with sub-second responses. FastAPI backend with Google OAuth, NLP modules for summarization and keyword/entity extraction, and a LangChain conversational agent, deployed on Vercel with an AWS-ready design.',
-      metric: ['<1s', 'answer latency'],
-      pipeline: ['PDF · DOCX', 'chunk', 'embed', 'FAISS', 'retriever', 'LLM agent', 'answer'],
+      kind: 'RAG platform',
+      year: '2026',
+      img: 'assets/img/docusense-ui.png',
+      alt: 'The DocuSense AI landing page: "Intelligent Document Analysis for the Modern Scholar" with a Start Analysis button.',
+      fit: 'contain',
+      caption: 'DocuSense AI, live at docusenseai.vercel.app.',
+      blurb: 'Ask questions of your own PDF, DOCX and TXT files and get answers grounded in them in under a second. A full-stack RAG pipeline with LangChain, FAISS and custom retrievers; a FastAPI backend with Google OAuth, summarisation and keyword and entity extraction; and a LangChain conversational agent. Deployed on Vercel, designed to move to AWS.',
+      figure: ['under 1 s', 'per answer'],
       skills: ['RAG Pipelines', 'LangChain', 'FAISS', 'FastAPI', 'NLP', 'AI Agents', 'Python', 'Vercel', 'AWS'],
       links: [
-        { label: 'live demo', url: 'https://docusenseai.vercel.app', cursor: 'launch' },
-        { label: 'frontend', url: 'https://github.com/Retrod18/docusenseai-frontend' },
-        { label: 'backend', url: 'https://github.com/Retrod18/docusenseai-backend' }
-      ],
-      featured: true
+        { label: 'Open the live demo', url: 'https://docusenseai.vercel.app' },
+        { label: 'Frontend code', url: 'https://github.com/Retrod18/docusenseai-frontend' },
+        { label: 'Backend code', url: 'https://github.com/Retrod18/docusenseai-backend' }
+      ]
     },
     {
       id: 'bookwise',
       name: 'Bookwise ML',
-      kind: 'Vector-Based Recommendation Engine',
-      date: 'Nov 2025',
-      blurb: 'Hybrid recommender using TF-IDF embeddings and FAISS cosine-similarity retrieval, served through FastAPI with fuzzy title matching.',
-      metric: ['<200ms', 'latency'],
-      pipeline: ['title', 'fuzzy match', 'TF-IDF', 'cosine', 'top-N'],
+      kind: 'Recommender',
+      year: '2025',
+      img: 'assets/img/card-catalog.jpg',
+      alt: 'An open drawer of a wooden library card catalogue, packed with index cards.',
+      caption: 'A subject catalogue at the University Library of Graz: retrieval before vectors.',
+      blurb: 'A hybrid book recommender: TF-IDF embeddings with FAISS cosine-similarity retrieval, fuzzy matching for misspelt titles, served through FastAPI.',
+      figure: ['under 200 ms', 'per recommendation'],
       skills: ['TF-IDF', 'FAISS', 'FastAPI', 'Python', 'Scikit-learn'],
-      links: [{ label: 'github', url: 'https://github.com/Retrod18/bookrecommendationsystem' }]
+      links: [{ label: 'Code on GitHub', url: 'https://github.com/Retrod18/bookrecommendationsystem' }]
     },
     {
       id: 'automl',
       name: 'AutoML Pipeline',
-      kind: 'LLM-Ready Data Automation Framework',
-      date: 'Sep 2025',
-      blurb: 'Scalable automated preprocessing framework that feeds LLM input pipelines and vector-store ingestion.',
-      metric: ['30%', 'faster cycles'],
-      pipeline: ['raw data', 'clean', 'transform', 'validate', 'vector store'],
+      kind: 'Data automation',
+      year: '2025',
+      img: 'assets/img/jacquard-loom.jpg',
+      alt: 'A Jacquard loom with its chain of punched cards hanging beside the warp threads.',
+      caption: 'A Jacquard loom and its punched cards, National Museum of Scotland: automation, programmed.',
+      blurb: 'An automated preprocessing framework that prepares raw data for LLM input pipelines and vector-store ingestion, so new experiments start from clean data.',
+      figure: ['30%', 'faster development cycles'],
       skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'LLMs'],
-      links: [{ label: 'github', url: 'https://github.com/Retrod18/Auto_ml_project' }]
+      links: [{ label: 'Code on GitHub', url: 'https://github.com/Retrod18/Auto_ml_project' }]
+    },
+    {
+      id: 'housing',
+      name: 'California Housing',
+      kind: 'Regression model',
+      year: '2025',
+      img: 'assets/img/nevada-county-map-1880.jpg',
+      alt: 'An 1880 survey map of Nevada County, California, showing townships, rivers and roads.',
+      caption: 'Map of Nevada County, California, 1880. Library of Congress.',
+      blurb: 'A model that predicts the median house value of any California district from its census metrics: preprocessing and feature work in Pandas and Scikit-learn, ending in a ridge regression model with a small app to try it.',
+      figure: ['20,640', 'districts in the dataset'],
+      skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn'],
+      links: [{ label: 'Code on GitHub', url: 'https://github.com/Retrod18/california_house_price_prediction_model' }]
     }
   ],
+
+  numbers: [
+    ['15%', 'more efficient resource allocation from the LLM-integrated pipelines I built at the Renu Sharma Foundation.'],
+    ['25%', 'less manual work once I automated the preprocessing there.'],
+    ['50,000+', 'records used to fine-tune BERT-based NLP models.'],
+    ['30%', 'faster development cycles with AutoML Pipeline.'],
+    ['<200 ms', 'to return a recommendation in Bookwise ML.'],
+    ['8.3', 'CGPA in my BCA in Computer Science at IINTM.']
+  ],
+
 
   categories: {
     genai: { label: 'AI & Generative AI', color: '#9b8cff' },
@@ -180,29 +185,35 @@ window.PORTFOLIO = {
     { id: 'automl', title: 'AutoML Pipeline · LLM-ready data automation', anchor: '#proj-automl',
       text: 'AutoML Pipeline LLM ready data automation framework scalable automated preprocessing LLM input pipelines vector store ingestion accelerating development cycles 30% project data engineering',
       answer: 'AutoML Pipeline is an LLM-ready data automation framework: a scalable automated preprocessing layer that feeds LLM input pipelines and vector-store ingestion. It sped up development cycles by 30%.' },
-    { id: 'sk-genai', title: 'Skills · AI & Generative AI', anchor: '#skills',
+    { id: 'sk-genai', title: 'Skills · AI & Generative AI', anchor: '#stack',
       text: 'skills AI generative AI LLMs RAG pipelines LangChain LangSmith MCP AI agents prompt engineering LLM evaluation stack tech',
       answer: 'On the AI side Dhruv works with LLMs, RAG pipelines, LangChain, LangSmith, MCP, AI agents, prompt engineering, LLM evaluation and generative AI in general.' },
-    { id: 'sk-ml', title: 'Skills · Machine Learning', anchor: '#skills',
+    { id: 'sk-ml', title: 'Skills · Machine Learning', anchor: '#stack',
       text: 'skills machine learning Scikit-learn TensorFlow PyTorch NLP BERT GPT fine tuning deep learning frameworks',
       answer: 'His machine learning toolkit covers Scikit-learn, TensorFlow, PyTorch, NLP, BERT/GPT fine-tuning and deep learning.' },
-    { id: 'sk-vector', title: 'Skills · Vector databases', anchor: '#skills',
+    { id: 'sk-vector', title: 'Skills · Vector databases', anchor: '#stack',
       text: 'skills vector databases FAISS Chroma Pinecone TF-IDF embeddings similarity search retrieval re-ranking',
       answer: 'For vector search Dhruv uses FAISS, Chroma, Pinecone and TF-IDF, and he designs retrieval and re-ranking systems on top of them.' },
-    { id: 'sk-prog', title: 'Skills · Programming', anchor: '#skills',
+    { id: 'sk-prog', title: 'Skills · Programming', anchor: '#stack',
       text: 'skills programming languages Python Pandas NumPy SQL NoSQL FastAPI Flask React Next.js backend frontend web',
       answer: 'He programs mainly in Python (Pandas, NumPy), plus SQL and NoSQL. He builds APIs with FastAPI and Flask and frontends with React/Next.js.' },
-    { id: 'sk-cloud', title: 'Skills · Cloud & tools', anchor: '#skills',
+    { id: 'sk-cloud', title: 'Skills · Cloud & tools', anchor: '#stack',
       text: 'skills cloud deployment AWS Lambda EC2 S3 Firebase Vercel tools GitHub Copilot Claude Code Power BI devops deploy',
       answer: 'For cloud and deployment he uses AWS (Lambda, EC2, S3), Firebase and Vercel. Day to day he works with GitHub, GitHub Copilot, Claude Code and Power BI.' },
-    { id: 'edu-msc', title: 'Master of Operational Research · University of Delhi', anchor: '#education',
+    { id: 'edu-msc', title: 'Master of Operational Research · University of Delhi', anchor: '#about',
       text: 'education masters master operational research University of Delhi DU pursuing 2026 2028 postgraduate degree studying current',
       answer: 'Dhruv is pursuing a Master of Operational Research at the University of Delhi (2026–2028).' },
-    { id: 'edu-bca', title: 'BCA (Computer Science) · IINTM', anchor: '#education',
+    { id: 'edu-bca', title: 'BCA (Computer Science) · IINTM', anchor: '#about',
       text: 'education bachelor BCA computer science IINTM IP University Delhi 8.3 CGPA graduation undergraduate college degree school class XII X CBSE',
       answer: 'He holds a BCA in Computer Science from IINTM (IP University), Delhi, expected 2026, with an 8.3 CGPA. Before that he completed Class XII (CBSE, 78%) at Hira Lal Jain Sr. Sec. School and Class X (CBSE, 72%) at Canterbury Public School.' },
-    { id: 'certs', title: 'Certifications', anchor: '#education',
+    { id: 'certs', title: 'Certifications', anchor: '#about',
       text: 'certifications certificate certified Data Science Professional Power BI IINTM Cloud Computing Software Testing NPTEL courses',
-      answer: 'Dhruv is certified in Data Science Professional & Power BI (IINTM, 2024–2025) and Cloud Computing & Software Testing (NPTEL, 2023–2024).' }
+      answer: 'Dhruv is certified in Data Science Professional & Power BI (IINTM, 2024–2025) and Cloud Computing & Software Testing (NPTEL, 2023–2024).' },
+    { id: 'housing', title: 'California Housing · regression model', anchor: '#proj-housing',
+      text: 'California housing house price prediction regression model median house value districts census 20640 ridge regression Scikit-learn Pandas app project',
+      answer: 'California Housing predicts the median house value of a California district from its census metrics. Dhruv worked through the 20,640-district dataset in Pandas and Scikit-learn and ended with a ridge regression model and a small app to try it.' },
+    { id: 'name', title: 'The name Dhruv', anchor: '#about',
+      text: 'name Dhruv meaning means Dhruva pole star Polaris Sanskrit fixed star north why pole star sky',
+      answer: 'Dhruv is the Sanskrit name for the pole star, Polaris: the one star that stays put while the rest of the sky turns around it. That is why this site is built around a turning sky with one fixed point.' }
   ]
 };
