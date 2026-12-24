@@ -89,7 +89,7 @@ section { position: relative; padding: clamp(120px, 18vh, 200px) var(--pad); }
 .label span { color: var(--accent); }
 .title {
   font-size: var(--title); line-height: 0.88; letter-spacing: -0.045em; font-weight: 700;
-  font-variation-settings: 'wdth' 82, 'opsz' 96; max-width: 11ch;
+  font-variation-settings: 'wdth' 82, 'opsz' 96; width: 11ch; max-width: 100%;
 }
 [data-prox] .ch { display: inline-block; white-space: pre; }
 .sec-head { margin-bottom: clamp(48px, 7vh, 88px); }

@@ -60,7 +60,7 @@
     el.setAttribute('aria-label', el.textContent.trim());
     el.innerHTML = words.map((w) => `<span class="word" aria-hidden="true" style="display:inline-block;white-space:nowrap">${[...w].map((c) => `<span class="ch">${esc(c)}</span>`).join('')}</span>`).join(' ');
     const big = el.classList.contains('title');
-    return { el, chars: $$('.ch', el), min: big ? [620, 76] : [380, 84], max: big ? [800, 100] : [800, 100] };
+    return { el, big, chars: $$('.ch', el), min: big ? [620, 76] : [380, 84], max: big ? [800, 100] : [800, 100] };
   });
   const mouse = { x: -999, y: -999 };
   let proxQueued = false;
@@ -77,12 +77,14 @@
       }
     }
   }
-  // Fix the line breaks where they fall at rest. Letters widen near the cursor, and a re-wrap
-  // would jump the hero headline up a line, into the particle name.
-  function holdLines({ el, chars, min }) {
+  // Fix the line breaks where they fall at first sight. Letters widen and narrow with the cursor,
+  // and a re-wrap would shift everything below (or push the hero headline into the particle name).
+  function holdLines({ el, big, chars, min }) {
     $$('br', el).forEach((b) => b.remove());
     el.style.whiteSpace = '';
-    chars.forEach((c) => { c.style.fontVariationSettings = `'wght' ${min[0]}, 'wdth' ${min[1]}`; });
+    // titles are first seen as the stylesheet sets them; the hero headline is already at rest
+    const first = big ? '' : `'wght' ${min[0]}, 'wdth' ${min[1]}`;
+    chars.forEach((c) => { c.style.fontVariationSettings = first; });
     const words = $$('.word', el);
     const starts = words.filter((w, i) => i && w.offsetTop > words[i - 1].offsetTop);
     starts.forEach((w) => w.before(document.createElement('br')));
@@ -91,8 +93,7 @@
   if (fine && !reduce) {
     addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; if (!proxQueued) { proxQueued = true; requestAnimationFrame(runProx); } }, { passive: true });
     runProx();
-    const tagline = prox.find((p) => p.el.closest('.tagline'));
-    const hold = () => { holdLines(tagline); runProx(); };
+    const hold = () => { prox.forEach(holdLines); runProx(); };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(hold);
     addEventListener('resize', hold);
   }
