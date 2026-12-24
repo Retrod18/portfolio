@@ -31,11 +31,13 @@ const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 214
 const gauss = () => (rand() + rand() + rand() + rand() - 2) * 0.87;
 
 // ── form 0: the name, sampled from type ──
+// visible size at the name's depth, always from the hero shot: the window can resize while
+// the camera is in another section
 const visible = () => {
-  const h = 2 * camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+  const h = 2 * SHOTS[0].pos[2] * HALF_TAN;
   return { h, w: h * camera.aspect };
 };
-let textWidth = 1;
+let textWidth = 1, nameTop = 0, nameBottom = 0;
 async function nameForm() {
   try { await document.fonts.load('800 200px "Bricolage Grotesque"'); } catch (e) { /* fallback face */ }
   const c = document.createElement('canvas');
@@ -50,12 +52,14 @@ async function nameForm() {
   ctx.fillText('SHARMA', W / 2, H * 0.72);
   const data = ctx.getImageData(0, 0, W, H).data;
   const pts = [];
-  let minX = W, maxX = 0;
+  let minX = W, maxX = 0, minY = H, maxY = 0;
   for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) {
-    if (data[(y * W + x) * 4 + 3] > 140) { pts.push(x, y); if (x < minX) minX = x; if (x > maxX) maxX = x; }
+    if (data[(y * W + x) * 4 + 3] > 140) { pts.push(x, y); minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = y; }
   }
   const unit = 13 / W; // the name is 13 world units wide before fitting
   textWidth = (maxX - minX) * unit;
+  nameTop = (H / 2 - minY) * unit;
+  nameBottom = (H / 2 - maxY) * unit;
   const out = new Float32Array(COUNT * 3);
   const n = pts.length / 2;
   for (let i = 0; i < COUNT; i++) {
@@ -155,6 +159,7 @@ const uniforms = {
   uSize: { value: small ? 2.1 : 1.7 },
   uPixelRatio: { value: renderer.getPixelRatio() },
   uTextScale: { value: 1 },
+  uNameY: { value: 0 },
   uMouse: { value: new THREE.Vector3(999, 999, 999) },
   uMouseStrength: { value: 0 },
   uCamDir: { value: new THREE.Vector3(0, 0, -1) },
@@ -171,7 +176,7 @@ const material = new THREE.ShaderMaterial({
   depthWrite: false,
   blending: THREE.AdditiveBlending,
   vertexShader: /* glsl */`
-    uniform float uTime, uMorph, uIntro, uSize, uPixelRatio, uTextScale, uMouseStrength, uPulse;
+    uniform float uTime, uMorph, uIntro, uSize, uPixelRatio, uTextScale, uNameY, uMouseStrength, uPulse;
     uniform vec3 uMouse, uCamDir, uAccent, uCool, uWhite;
     uniform vec4 uClick;
     attribute vec3 aF0, aF1, aF2, aF3, aF4;
@@ -180,7 +185,7 @@ const material = new THREE.ShaderMaterial({
     varying float vAlpha;
 
     vec3 form(int i) {
-      if (i == 0) return aF0 * vec3(uTextScale, uTextScale, 1.0);
+      if (i == 0) return aF0 * vec3(uTextScale, uTextScale, 1.0) + vec3(0.0, uNameY, 0.0);
       if (i == 1) return aF1;
       if (i == 2) return aF2;
       if (i == 3) return aF3;
@@ -271,6 +276,11 @@ const SHOTS = [
   { pos: [0, 2.6, 10.5], look: [0, -1.2, 0] }
 ];
 const SPIN = [0, 1, 0, 0.5, 0];
+// split view: the camera backs off until the whole galaxy fits the right half of the screen
+const HALF_TAN = Math.tan((camera.fov * Math.PI) / 360);
+const SPLIT_W = 33.4; // visible width in world units; half of it holds the galaxy with a margin
+const wide = () => innerWidth > 980; // same breakpoint as the stylesheet
+const sidePos = new THREE.Vector3(), sideLook = new THREE.Vector3();
 const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 function shotAt(m) {
   const i = Math.min(FORMS - 1, Math.floor(m)), j = Math.min(FORMS - 1, i + 1);
@@ -278,6 +288,11 @@ function shotAt(m) {
   const e = f * f * (3 - 2 * f);
   camPos.copy(tmpA.fromArray(SHOTS[i].pos)).lerp(tmpB.fromArray(SHOTS[j].pos), e);
   camLook.copy(tmpA.fromArray(SHOTS[i].look)).lerp(tmpB.fromArray(SHOTS[j].look), e);
+  if (state.side > 0.001 && wide()) {
+    const D = SPLIT_W / (2 * HALF_TAN * camera.aspect), x = -SPLIT_W / 4;
+    camPos.lerp(sidePos.set(x, D * 0.668 - 0.6, D * 0.744), state.side);
+    camLook.lerp(sideLook.set(x, -0.6, 0), state.side);
+  }
 }
 
 // ── post: bloom, then a lens pass (chromatic aberration, vignette, grain) ──
@@ -287,12 +302,13 @@ composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), small ? 0.6 : 0.78, 0.42, 0.12);
 composer.addPass(bloom);
 const lens = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uTime: uniforms.uTime, uAmount: { value: 0.0022 } },
+  uniforms: { tDiffuse: { value: null }, uTime: uniforms.uTime, uAmount: { value: 0.0022 }, uLeft: { value: 0 }, uDim: { value: 1 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uAmount; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime, uAmount, uLeft, uDim; varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
     void main(){ vec2 c = vUv - .5; float r2 = dot(c,c); vec2 off = c * uAmount * (1. + r2 * 6.);
       vec3 col = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
+      col *= uDim * mix(1., smoothstep(.46, .56, vUv.x), uLeft);
       col *= 1. - r2 * .9; col += (hash(vUv * 900. + uTime) - .5) * .028; col = max(col - .012, 0.);
       gl_FragColor = vec4(col, 1.); }`
 });
@@ -319,9 +335,11 @@ function pointOnPlane(out) {
 
 // ── API for the page ──
 let target = window.__morph || 0;
-const state = { morph: target };
+let sideTarget = window.__side ? 1 : 0;
+const state = { morph: target, side: sideTarget };
 const World = {
-  go(i) { target = i; },
+  // side: keep the particles in the right half, clear of a column of copy on the left
+  go(i, side) { target = i; sideTarget = side ? 1 : 0; },
   shock(clientX, clientY) {
     ndc.set((clientX / innerWidth) * 2 - 1, -(clientY / innerHeight) * 2 + 1);
     const p = pointOnPlane(new THREE.Vector3());
@@ -331,9 +349,20 @@ const World = {
 };
 window.World = World;
 
+// The name sits between the nav and the headline: centred when there is room, otherwise lifted
+// so the two never touch. The hero's top padding in the stylesheet keeps that space free.
+const headline = document.querySelector('.tagline'), navBar = document.getElementById('nav');
+const GAP = 32; // px between name and headline, the same as the feather on .tagline::before
+let nameLift = 0;
 function fit() {
-  const { w } = visible();
-  uniforms.uTextScale.value = Math.min(1.05, (w * (small ? 0.9 : 0.74)) / textWidth);
+  const { h, w } = visible();
+  const px = innerHeight / h; // screen pixels per world unit
+  const ceiling = navBar.offsetTop + navBar.offsetHeight + 16;
+  const floor = headline.getBoundingClientRect().top + scrollY - GAP;
+  let scale = Math.min(1.05, (w * (small ? 0.9 : 0.74)) / textWidth);
+  scale *= Math.min(1, Math.max(0.5, (floor - ceiling) / ((nameTop - nameBottom) * scale * px)));
+  uniforms.uTextScale.value = scale;
+  nameLift = Math.max(0, innerHeight / 2 - nameBottom * scale * px - floor) / px;
 }
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
@@ -349,13 +378,20 @@ const clock = new THREE.Clock();
 let running = true;
 function frame() {
   if (!running) return;
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const real = clock.getDelta();
+  const dt = Math.min(real, 0.05);
   const t = (uniforms.uTime.value += dt);
 
-  // ease the morph toward the section's form (about 1.4s)
-  state.morph += (target - state.morph) * (1 - Math.exp(-dt * 2.6));
+  // ease the morph toward the section's form: about 1.4s of real time, even at a low frame rate
+  const settle = Math.min(real, 0.5);
+  state.morph += (target - state.morph) * (1 - Math.exp(-settle * 2.6));
   if (Math.abs(target - state.morph) < 0.0005) state.morph = target;
   uniforms.uMorph.value = state.morph;
+  state.side += (sideTarget - state.side) * (1 - Math.exp(-settle * 3.2));
+  lens.uniforms.uLeft.value = wide() ? state.side : 0;
+  lens.uniforms.uDim.value = wide() ? 1 : 1 - state.side * 0.75;
+  // the name is part of the hero, so it leaves the screen with it
+  uniforms.uNameY.value = Math.min(16, nameLift + (scrollY / innerHeight) * visible().h);
   if (uniforms.uIntro.value < 1) uniforms.uIntro.value = Math.min(1, uniforms.uIntro.value + dt * 0.55);
   uniforms.uPulse.value *= Math.exp(-dt * 1.2);
 
@@ -396,6 +432,7 @@ document.addEventListener('visibilitychange', () => {
 nameForm().then((name) => {
   geo.setAttribute('aF0', new THREE.BufferAttribute(name, 3));
   fit();
+  new ResizeObserver(fit).observe(headline);
   document.documentElement.classList.add('world-ready');
   window.dispatchEvent(new Event('world:ready'));
   requestAnimationFrame(frame);

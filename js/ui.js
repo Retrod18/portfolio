@@ -77,9 +77,24 @@
       }
     }
   }
+  // Fix the line breaks where they fall at rest. Letters widen near the cursor, and a re-wrap
+  // would jump the hero headline up a line, into the particle name.
+  function holdLines({ el, chars, min }) {
+    $$('br', el).forEach((b) => b.remove());
+    el.style.whiteSpace = '';
+    chars.forEach((c) => { c.style.fontVariationSettings = `'wght' ${min[0]}, 'wdth' ${min[1]}`; });
+    const words = $$('.word', el);
+    const starts = words.filter((w, i) => i && w.offsetTop > words[i - 1].offsetTop);
+    starts.forEach((w) => w.before(document.createElement('br')));
+    el.style.whiteSpace = 'nowrap';
+  }
   if (fine && !reduce) {
     addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; if (!proxQueued) { proxQueued = true; requestAnimationFrame(runProx); } }, { passive: true });
     runProx();
+    const tagline = prox.find((p) => p.el.closest('.tagline'));
+    const hold = () => { holdLines(tagline); runProx(); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(hold);
+    addEventListener('resize', hold);
   }
 
   // ── cursor: a blend-mode disc that names the action, a dot, and a comet trail ──
@@ -474,7 +489,7 @@
     const runs = $$('.run');
     runs.forEach((r, i) => {
       if (i === runs.length - 1) return;
-      G.to(r, { scale: 0.92 - (runs.length - 2 - i) * 0.03, filter: 'brightness(0.55)', ease: 'none', scrollTrigger: { trigger: runs[i + 1], start: 'top bottom', end: 'top 180px', scrub: true } });
+      G.fromTo(r, { scale: 1, filter: 'brightness(1)' }, { scale: 0.92 - (runs.length - 2 - i) * 0.03, filter: 'brightness(0.55)', ease: 'none', scrollTrigger: { trigger: runs[i + 1], start: 'top bottom', end: 'top 180px', scrub: true } });
     });
 
     G.from('.orbit', { opacity: 0, scale: 0.85, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.orbit', start: 'top 80%', once: true } });
@@ -488,8 +503,10 @@
     const links = $$('.nav-links a');
     const onSection = (s) => {
       const form = +s.dataset.form;
+      const side = s.dataset.side === 'right';
       window.__morph = form;
-      if (window.World) window.World.go(form);
+      window.__side = side;
+      if (window.World) window.World.go(form, side);
       links.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${s.id}`));
       if (s.id === 'ask' && !asked) ask(chips[0].textContent);
     };
