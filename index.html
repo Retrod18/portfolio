@@ -64,8 +64,8 @@
       <dl class="stats">
         <div class="stat"><dt><span data-count="15">15</span>%</dt><dd>efficiency gain from LLM-integrated pipelines</dd></div>
         <div class="stat"><dt><span data-count="50">50</span>K+</dt><dd>records used to fine-tune BERT models</dd></div>
-        <div class="stat"><dt><span data-count="30">30</span>%</dt><dd>faster dev cycles with AutoML Pipeline</dd></div>
-        <div class="stat"><dt>&lt;<span data-count="200">200</span>ms</dt><dd>recommendations on Bookwise ML</dd></div>
+        <div class="stat"><dt><span data-count="18">18</span></dt><dd>models to compare in AutoML Pipeline</dd></div>
+        <div class="stat"><dt><span data-count="20">20</span>K+</dt><dd>districts in the California Housing model</dd></div>
         <div class="stat"><dt><span data-count="25">25</span>%</dt><dd>less manual preprocessing work</dd></div>
         <div class="stat"><dt><span data-count="8.3" data-dec="1">8.3</span></dt><dd>CGPA, BCA in Computer Science</dd></div>
       </dl>
@@ -107,55 +107,85 @@
       <div class="work-pin">
         <header class="sec-head">
           <p class="label mono"><span>(03)</span> Selected work</p>
-          <h2 class="title" data-prox>Systems that retrieve.</h2>
+          <h2 class="title" data-prox>Projects you can try.</h2>
         </header>
         <div class="orbit" id="orbit" data-cursor="Drag">
           <div class="orbit-ring" id="orbit-ring">
             <article class="card" id="proj-docusense">
-              <div class="card-media"><img src="assets/img/docusense-ui.png" width="1440" height="900" alt="The DocuSense AI landing page." loading="lazy"></div>
+              <a class="card-media" href="https://docusenseai.vercel.app/" target="_blank" rel="noopener" data-cursor="Open" tabindex="-1" aria-hidden="true"><img src="assets/img/docusense-ui.png" width="1440" height="900" alt="The DocuSense AI website." loading="lazy"></a>
               <div class="card-body">
-                <p class="mono card-kind">RAG platform · 2026</p>
+                <p class="mono card-kind">Document analysis · 2026</p>
                 <h3>DocuSense AI</h3>
-                <p>Ask your own PDF, DOCX and TXT files and get grounded answers in under a second. LangChain, FAISS and custom retrievers; FastAPI with Google OAuth; a conversational agent.</p>
-                <p class="card-metric"><strong>&lt;1s</strong> per answer</p>
-                <p class="card-links"><a href="https://docusenseai.vercel.app" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/docusenseai-backend" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
-              </div>
-            </article>
-            <article class="card" id="proj-bookwise">
-              <div class="card-media"><img src="assets/img/card-catalog.jpg" width="1600" height="1353" alt="An open drawer of a library card catalogue." loading="lazy"></div>
-              <div class="card-body">
-                <p class="mono card-kind">Recommender · 2025</p>
-                <h3>Bookwise ML</h3>
-                <p>A hybrid book recommender: TF-IDF embeddings with FAISS cosine retrieval, fuzzy title matching, served through FastAPI. The resume search on this page works the same way.</p>
-                <p class="card-metric"><strong>&lt;200ms</strong> per recommendation</p>
-                <p class="card-links"><a href="https://github.com/Retrod18/bookrecommendationsystem" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
+                <p>Upload a PDF or TXT and get a summary, key phrases, sentiment and spoken audio, then ask questions answered with sentences from the document.</p>
+                <p class="card-metric"><strong>50</strong> pages read per PDF, at most</p>
+                <p class="card-links"><a href="https://docusenseai.vercel.app/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/docusenseai-backend" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
               </div>
             </article>
             <article class="card" id="proj-automl">
-              <div class="card-media"><img src="assets/img/jacquard-loom.jpg" width="1600" height="1065" alt="A Jacquard loom with its punched cards." loading="lazy"></div>
+              <a class="card-media" href="https://retrod18.github.io/Auto_ml_project/" target="_blank" rel="noopener" data-cursor="Open" tabindex="-1" aria-hidden="true"><img src="assets/img/site-automl.jpg" width="1280" height="800" alt="The AutoML Pipeline website: a wine dataset settling into three coloured groups." loading="lazy"></a>
               <div class="card-body">
-                <p class="mono card-kind">Data automation · 2025</p>
+                <p class="mono card-kind">Automated ML · 2025</p>
                 <h3>AutoML Pipeline</h3>
-                <p>An automated preprocessing framework that prepares raw data for LLM input pipelines and vector-store ingestion, so every experiment starts clean.</p>
-                <p class="card-metric"><strong>30%</strong> faster dev cycles</p>
-                <p class="card-links"><a href="https://github.com/Retrod18/Auto_ml_project" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
+                <p>Give it a CSV and pick a target column. It cleans the data, explores it, trains several models and ranks them, with Python running in your browser.</p>
+                <p class="card-metric"><strong>18</strong> models to compare</p>
+                <p class="card-links"><a href="https://retrod18.github.io/Auto_ml_project/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/Auto_ml_project" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
+              </div>
+            </article>
+            <article class="card" id="proj-airforce">
+              <a class="card-media" href="https://retrod18.github.io/airforce/" target="_blank" rel="noopener" data-cursor="Open" tabindex="-1" aria-hidden="true"><img src="assets/img/site-airforce.jpg" width="1280" height="800" alt="The Airforce API website: a globe with an arc from France to Japan." loading="lazy"></a>
+              <div class="card-body">
+                <p class="mono card-kind">Prediction API · 2026</p>
+                <h3>Airforce API</h3>
+                <p>Pick two countries and two random forests estimate how a hypothetical air conflict would end. Built as a REST API with FastAPI.</p>
+                <p class="card-metric"><strong>14</strong> countries, 82 air systems</p>
+                <p class="card-links"><a href="https://retrod18.github.io/airforce/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/airforce" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
+              </div>
+            </article>
+            <article class="card" id="proj-bookwise">
+              <a class="card-media" href="https://retrod18.github.io/bookrecommendationsystem/" target="_blank" rel="noopener" data-cursor="Open" tabindex="-1" aria-hidden="true"><img src="assets/img/site-bookwise.jpg" width="1280" height="800" alt="The Bookwise website: shelves of green, gold and cream books." loading="lazy"></a>
+              <div class="card-body">
+                <p class="mono card-kind">Recommender · 2025</p>
+                <h3>Bookwise ML</h3>
+                <p>Enter a title you like or pick genres, and it returns the five best-rated matches with their authors and summaries.</p>
+                <p class="card-metric"><strong>247</strong> books to search</p>
+                <p class="card-links"><a href="https://retrod18.github.io/bookrecommendationsystem/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/bookrecommendationsystem" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
               </div>
             </article>
             <article class="card" id="proj-housing">
-              <div class="card-media"><img src="assets/img/nevada-county-map-1880.jpg" width="1600" height="1075" alt="An 1880 survey map of Nevada County, California." loading="lazy"></div>
+              <a class="card-media" href="https://retrod18.github.io/california_house_price_prediction_model/" target="_blank" rel="noopener" data-cursor="Open" tabindex="-1" aria-hidden="true"><img src="assets/img/site-housing.jpg" width="1280" height="800" alt="The California Housing website: a map of California drawn from thousands of glowing dots." loading="lazy"></a>
               <div class="card-body">
                 <p class="mono card-kind">Regression model · 2025</p>
                 <h3>California Housing</h3>
-                <p>Predicts the median house value of a California district from census metrics, ending in a ridge regression model with a small app to try it.</p>
+                <p>Click a district on the map to see what a ridge regression thinks its homes are worth, and which measures moved the price.</p>
                 <p class="card-metric"><strong>20,640</strong> districts modelled</p>
-                <p class="card-links"><a href="https://github.com/Retrod18/california_house_price_prediction_model" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
+                <p class="card-links"><a href="https://retrod18.github.io/california_house_price_prediction_model/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/california_house_price_prediction_model" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
+              </div>
+            </article>
+            <article class="card" id="proj-mobile">
+              <a class="card-media" href="https://retrod18.github.io/mobile_price_prediction/" target="_blank" rel="noopener" data-cursor="Open" tabindex="-1" aria-hidden="true"><img src="assets/img/site-mobile.jpg" width="1280" height="800" alt="The Mobile Price website: hundreds of phones plotted by year and price." loading="lazy"></a>
+              <div class="card-body">
+                <p class="mono card-kind">Regression model · 2025</p>
+                <h3>Mobile Price</h3>
+                <p>Pick a brand and set the specs, and gradient boosting estimates what the phone would launch at, next to the closest real phones.</p>
+                <p class="card-metric"><strong>819</strong> phones, 17 brands</p>
+                <p class="card-links"><a href="https://retrod18.github.io/mobile_price_prediction/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/mobile_price_prediction" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
+              </div>
+            </article>
+            <article class="card" id="proj-heart">
+              <a class="card-media" href="https://retrod18.github.io/Heart_Disease_Prediction_ML_Model/" target="_blank" rel="noopener" data-cursor="Open" tabindex="-1" aria-hidden="true"><img src="assets/img/site-heart.jpg" width="1280" height="800" alt="The Heart Disease Model website: a red heartbeat trace." loading="lazy"></a>
+              <div class="card-body">
+                <p class="mono card-kind">Classification · 2025</p>
+                <h3>Heart Disease Model</h3>
+                <p>Change thirteen clinic measurements and watch a logistic regression respond, with the reasons shown. A learning project, not medical advice.</p>
+                <p class="card-metric"><strong>13</strong> measurements explained</p>
+                <p class="card-links"><a href="https://retrod18.github.io/Heart_Disease_Prediction_ML_Model/" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/Heart_Disease_Prediction_ML_Model" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
               </div>
             </article>
           </div>
         </div>
         <div class="orbit-ui">
           <button class="orbit-btn magnetic" id="orbit-prev" aria-label="Previous project" data-cursor="Prev">←</button>
-          <p class="mono"><span id="orbit-index">01</span> / 04 · drag or use the arrows</p>
+          <p class="mono"><span id="orbit-index">01</span> / 07 · drag or use the arrows</p>
           <button class="orbit-btn magnetic" id="orbit-next" aria-label="Next project" data-cursor="Next">→</button>
         </div>
       </div>
@@ -189,7 +219,7 @@
       <header class="sec-head">
         <p class="label mono"><span>(05)</span> Retrieval-augmented</p>
         <h2 class="title" data-prox>Ask my resume anything.</h2>
-        <p class="sec-sub">A small RAG pipeline running in your browser: TF-IDF embeddings and cosine similarity over 20 passages of my resume, the same idea behind Bookwise ML. Watch the field ripple when it retrieves.</p>
+        <p class="sec-sub">A small RAG pipeline running in your browser: TF-IDF embeddings and cosine similarity over 23 passages of my resume. Watch the field ripple when it retrieves.</p>
       </header>
       <div class="console">
         <form class="console-form" id="ask-form" autocomplete="off">
@@ -237,7 +267,6 @@
       </div>
       <footer class="foot">
         <p class="mono">© <span id="year">2026</span> Dhruv Sharma · Delhi · Built with Three.js, GSAP, Lenis and Matter.js</p>
-        <p class="mono credits">Project images: <a href="https://commons.wikimedia.org/wiki/File:Schlagwortkatalog.jpg">“Schlagwortkatalog”</a> by Dr. Marcus Gossler (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:A_Jacquard_loom_showing_information_punchcards,_National_Museum_of_Scotland.jpg">“A Jacquard loom showing information punchcards”</a> by Stephencdickson (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Map_of_Nevada_County,_California_LOC_2012592095.jpg">“Map of Nevada County, California”</a> by J. G. Hartwell (public domain), via Wikimedia Commons.</p>
       </footer>
     </section>
   </main>

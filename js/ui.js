@@ -195,26 +195,29 @@
       c.classList.toggle('is-front', i === front);
       const off = Math.abs(i * STEP + rot) / STEP;
       c.style.opacity = String(clamp(1.15 - off * 0.35, 0.25, 1));
+      c.style.visibility = off > 2.6 ? 'hidden' : ''; // past the edge of the arc a card would show its back
     });
     $('#orbit-index').textContent = String(front + 1).padStart(2, '0');
   }
   layoutOrbit();
   renderOrbit();
   addEventListener('resize', () => { layoutOrbit(); renderOrbit(); });
+  let goal = 0; // where the arc is heading, so quick arrow clicks add up
   const snapTo = (target) => {
-    target = clamp(target, MIN, 0);
+    goal = target = clamp(target, MIN, 0);
     if (G && !reduce) G.to({ v: rot }, { v: target, duration: 1.1, ease: 'expo.out', onUpdate() { rot = this.targets()[0].v; renderOrbit(); } });
     else { rot = target; renderOrbit(); }
   };
   orbit.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a')) return;
-    dragging = true; moved = 0; lastX = e.clientX; vel = 0; idle = 0;
-    orbit.setPointerCapture(e.pointerId);
+    moved = 0;
+    if (e.target.closest('.card-links a')) return;
+    dragging = true; lastX = e.clientX; vel = 0; idle = 0;
   });
   orbit.addEventListener('pointermove', (e) => {
     if (fine) { const r = orbit.getBoundingClientRect(); tiltX = ((e.clientX - r.left) / r.width - 0.5) * 6; tiltY = -((e.clientY - r.top) / r.height - 0.5) * 6; }
     if (dragging) {
       const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); vel = dx * 0.09;
+      if (moved > 6 && !orbit.hasPointerCapture(e.pointerId)) orbit.setPointerCapture(e.pointerId); // a plain click still reaches its link
       rot = clamp(rot + vel, MIN - 12, 12);
     }
     renderOrbit();
@@ -226,13 +229,23 @@
   };
   orbit.addEventListener('pointerup', release);
   orbit.addEventListener('pointercancel', release);
-  orbit.addEventListener('pointerleave', () => { tiltX = 0; tiltY = 0; renderOrbit(); });
+  orbit.addEventListener('pointerleave', () => { release(); tiltX = 0; tiltY = 0; renderOrbit(); });
   orbit.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
-  cards.forEach((c, i) => c.addEventListener('click', (e) => { if (!e.target.closest('a') && moved <= 6) { idle = 0; snapTo(-i * STEP); } }));
-  $('#orbit-prev').addEventListener('click', () => { idle = 0; snapTo(Math.round(rot / STEP) * STEP + STEP); });
-  $('#orbit-next').addEventListener('click', () => { idle = 0; snapTo(Math.round(rot / STEP) * STEP - STEP); });
+  orbit.addEventListener('dragstart', (e) => e.preventDefault());
+  cards.forEach((c, i) => c.addEventListener('click', (e) => {
+    if (moved > 6 || e.target.closest('.card-links a')) return;
+    if (e.target.closest('a')) { if (c.classList.contains('is-front')) return; e.preventDefault(); }
+    idle = 0; snapTo(-i * STEP);
+  }));
+  $('#orbit-prev').addEventListener('click', () => { idle = 0; snapTo(goal + STEP); });
+  $('#orbit-next').addEventListener('click', () => { idle = 0; snapTo(goal - STEP); });
   let orbitVisible = false;
-  new IntersectionObserver(([e]) => { orbitVisible = e.isIntersecting; }).observe(orbit);
+  let woke = false;
+  new IntersectionObserver(([e]) => {
+    orbitVisible = e.isIntersecting;
+    // DocuSense runs on a server that sleeps when idle; nudge it awake once so its demo is ready
+    if (orbitVisible && !woke) { woke = true; fetch('https://docusenseai-api.onrender.com/', { mode: 'no-cors' }).catch(() => {}); }
+  }).observe(orbit);
   if (!calm) setInterval(() => {
     if (!orbitVisible || dragging || ++idle < 2) return;
     idle = 0;

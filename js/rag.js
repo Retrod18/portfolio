@@ -1,6 +1,6 @@
 /* Resume search that runs in the browser: TF-IDF vectors and cosine similarity over the
    passages in data.js, query expansion, a title-match re-rank, then an answer composed only
-   from the passages it found. The same retrieval idea as Bookwise ML. */
+   from the passages it found. */
 (() => {
   const D = window.PORTFOLIO;
 
