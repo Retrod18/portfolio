@@ -62,7 +62,7 @@ window.PORTFOLIO = {
       figure: ['50', 'pages read per PDF, at most'],
       skills: ['FastAPI', 'NLP', 'Python', 'React/Next.js', 'Firebase', 'Vercel'],
       links: [
-        { label: 'Open the live demo', url: 'https://docusenseai.vercel.app' },
+        { label: 'Open the live demo', url: 'https://docusenseai.vercel.app/' },
         { label: 'Frontend code', url: 'https://github.com/Retrod18/docusenseai-frontend' },
         { label: 'Backend code', url: 'https://github.com/Retrod18/docusenseai-backend' }
       ]
@@ -78,7 +78,7 @@ window.PORTFOLIO = {
       blurb: 'A book recommender: enter a title you like or pick genres, and it returns the five best-rated matches with their authors, genres and summaries. Built with pandas and Streamlit.',
       figure: ['247', 'books to search'],
       skills: ['Python', 'Pandas'],
-      links: [{ label: 'Code on GitHub', url: 'https://github.com/Retrod18/bookrecommendationsystem' }]
+      links: [{ label: 'Open the live demo', url: 'https://retrod18.github.io/bookrecommendationsystem/' }, { label: 'Code on GitHub', url: 'https://github.com/Retrod18/bookrecommendationsystem' }]
     },
     {
       id: 'automl',
@@ -91,7 +91,7 @@ window.PORTFOLIO = {
       blurb: 'Upload a CSV or XLSX file and pick a target column. It fills gaps and removes duplicates, explores the data, trains several scikit-learn and XGBoost models, and ranks them in an HTML report you can download. Leave the target empty to try clustering. Runs in Streamlit.',
       figure: ['18', 'models to compare'],
       skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn'],
-      links: [{ label: 'Code on GitHub', url: 'https://github.com/Retrod18/Auto_ml_project' }]
+      links: [{ label: 'Open the live demo', url: 'https://retrod18.github.io/Auto_ml_project/' }, { label: 'Code on GitHub', url: 'https://github.com/Retrod18/Auto_ml_project' }]
     },
     {
       id: 'housing',
@@ -104,7 +104,25 @@ window.PORTFOLIO = {
       blurb: 'A model that predicts the median house value of any California district from its census metrics: preprocessing and feature work in Pandas and Scikit-learn, ending in a ridge regression model with a small app to try it.',
       figure: ['20,640', 'districts in the dataset'],
       skills: ['Python', 'Pandas', 'NumPy', 'Scikit-learn'],
-      links: [{ label: 'Code on GitHub', url: 'https://github.com/Retrod18/california_house_price_prediction_model' }]
+      links: [{ label: 'Open the live demo', url: 'https://retrod18.github.io/california_house_price_prediction_model/' }, { label: 'Code on GitHub', url: 'https://github.com/Retrod18/california_house_price_prediction_model' }]
+    },
+    {
+      id: 'airforce', name: 'Airforce API', kind: 'Prediction API', year: '2026',
+      blurb: 'A FastAPI service over trained random forests that estimates how a hypothetical air conflict between two countries would end.',
+      figure: ['14', 'countries'], skills: ['Python', 'FastAPI', 'Scikit-learn', 'Pandas', 'NumPy'],
+      links: [{ label: 'Open the live demo', url: 'https://retrod18.github.io/airforce/' }, { label: 'Code on GitHub', url: 'https://github.com/Retrod18/airforce' }]
+    },
+    {
+      id: 'mobile', name: 'Mobile Price', kind: 'Regression model', year: '2025',
+      blurb: 'Gradient boosting that estimates a phone\'s launch price from its brand and specs, next to the closest real phones.',
+      figure: ['819', 'phones'], skills: ['Python', 'Scikit-learn', 'Pandas'],
+      links: [{ label: 'Open the live demo', url: 'https://retrod18.github.io/mobile_price_prediction/' }, { label: 'Code on GitHub', url: 'https://github.com/Retrod18/mobile_price_prediction' }]
+    },
+    {
+      id: 'heart', name: 'Heart Disease Model', kind: 'Classification', year: '2025',
+      blurb: 'A logistic regression over 13 clinic measurements, with the reasons behind each estimate. A learning project, not medical advice.',
+      figure: ['13', 'measurements'], skills: ['Python', 'Scikit-learn', 'Pandas', 'NumPy'],
+      links: [{ label: 'Open the live demo', url: 'https://retrod18.github.io/Heart_Disease_Prediction_ML_Model/' }, { label: 'Code on GitHub', url: 'https://github.com/Retrod18/Heart_Disease_Prediction_ML_Model' }]
     }
   ],
 
@@ -212,6 +230,15 @@ window.PORTFOLIO = {
     { id: 'housing', title: 'California Housing · regression model', anchor: '#proj-housing',
       text: 'California housing house price prediction regression model median house value districts census 20640 ridge regression Scikit-learn Pandas app project',
       answer: 'California Housing predicts the median house value of a California district from its census metrics. Dhruv worked through the 20,640-district dataset in Pandas and Scikit-learn and ended with a ridge regression model and a small app to try it.' },
+    { id: 'airforce', title: 'Airforce API · air conflict prediction', anchor: '#proj-airforce',
+      text: 'Airforce API REST FastAPI random forest classifier regressor scikit-learn predict outcome hypothetical air conflict countries compare forces classify air systems modern traditional project backend',
+      answer: 'Airforce API is a FastAPI service over trained random forests. Pick two of 14 countries and it estimates how a hypothetical air conflict would end; it also labels 82 air systems as modern or traditional. Its website runs the same models in your browser.' },
+    { id: 'heart', title: 'Heart Disease Model · classification', anchor: '#proj-heart',
+      text: 'Heart disease prediction model classification logistic regression health medical clinic measurements scikit-learn Keras explainable project',
+      answer: 'The Heart Disease Model is a logistic regression over 13 clinic measurements. The live demo shows how each measurement moves the estimate. It is a learning project, not medical advice.' },
+    { id: 'mobile', title: 'Mobile Price · phone price prediction', anchor: '#proj-mobile',
+      text: 'Mobile Price phone smartphone launch price prediction gradient boosting regression brand specs memory storage camera scikit-learn website dashboard project',
+      answer: 'Mobile Price estimates what a phone would launch at from its brand and specs, using gradient boosting trained on 819 phones. On phone families it had not seen, it explained 88% of the price differences. It has its own live website and dashboard.' },
     { id: 'name', title: 'The name Dhruv', anchor: '#about',
       text: 'name Dhruv meaning means Dhruva pole star Polaris Sanskrit fixed star north why pole star sky',
       answer: 'Dhruv is the Sanskrit name for the pole star, Polaris: the one star that stays put while the rest of the sky turns around it. That is why this site is built around a turning sky with one fixed point.' }
