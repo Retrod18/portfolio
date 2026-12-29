@@ -64,8 +64,8 @@
       <dl class="stats">
         <div class="stat"><dt><span data-count="15">15</span>%</dt><dd>efficiency gain from LLM-integrated pipelines</dd></div>
         <div class="stat"><dt><span data-count="50">50</span>K+</dt><dd>records used to fine-tune BERT models</dd></div>
-        <div class="stat"><dt><span data-count="30">30</span>%</dt><dd>faster dev cycles with AutoML Pipeline</dd></div>
-        <div class="stat"><dt>&lt;<span data-count="200">200</span>ms</dt><dd>recommendations on Bookwise ML</dd></div>
+        <div class="stat"><dt><span data-count="18">18</span></dt><dd>models to compare in AutoML Pipeline</dd></div>
+        <div class="stat"><dt><span data-count="20">20</span>K+</dt><dd>districts in the California Housing model</dd></div>
         <div class="stat"><dt><span data-count="25">25</span>%</dt><dd>less manual preprocessing work</dd></div>
         <div class="stat"><dt><span data-count="8.3" data-dec="1">8.3</span></dt><dd>CGPA, BCA in Computer Science</dd></div>
       </dl>
@@ -114,10 +114,10 @@
             <article class="card" id="proj-docusense">
               <div class="card-media"><img src="assets/img/docusense-ui.png" width="1440" height="900" alt="The DocuSense AI landing page." loading="lazy"></div>
               <div class="card-body">
-                <p class="mono card-kind">RAG platform · 2026</p>
+                <p class="mono card-kind">Document analysis · 2026</p>
                 <h3>DocuSense AI</h3>
-                <p>Ask your own PDF, DOCX and TXT files and get grounded answers in under a second. LangChain, FAISS and custom retrievers; FastAPI with Google OAuth; a conversational agent.</p>
-                <p class="card-metric"><strong>&lt;1s</strong> per answer</p>
+                <p>Upload a PDF or TXT and get a summary, key phrases, sentiment and spoken audio, then ask questions answered with sentences from the document. FastAPI and TextBlob behind a React app with Google sign-in.</p>
+                <p class="card-metric"><strong>50</strong> pages read per PDF, at most</p>
                 <p class="card-links"><a href="https://docusenseai.vercel.app" target="_blank" rel="noopener" data-cursor="Open">Live demo ↗</a><a href="https://github.com/Retrod18/docusenseai-backend" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
               </div>
             </article>
@@ -126,18 +126,18 @@
               <div class="card-body">
                 <p class="mono card-kind">Recommender · 2025</p>
                 <h3>Bookwise ML</h3>
-                <p>A hybrid book recommender: TF-IDF embeddings with FAISS cosine retrieval, fuzzy title matching, served through FastAPI. The resume search on this page works the same way.</p>
-                <p class="card-metric"><strong>&lt;200ms</strong> per recommendation</p>
+                <p>A book recommender: enter a title you like or pick genres, and it returns the five best-rated matches with their authors and summaries. Built with pandas and Streamlit.</p>
+                <p class="card-metric"><strong>247</strong> books to search</p>
                 <p class="card-links"><a href="https://github.com/Retrod18/bookrecommendationsystem" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
               </div>
             </article>
             <article class="card" id="proj-automl">
               <div class="card-media"><img src="assets/img/jacquard-loom.jpg" width="1600" height="1065" alt="A Jacquard loom with its punched cards." loading="lazy"></div>
               <div class="card-body">
-                <p class="mono card-kind">Data automation · 2025</p>
+                <p class="mono card-kind">Automated ML · 2025</p>
                 <h3>AutoML Pipeline</h3>
-                <p>An automated preprocessing framework that prepares raw data for LLM input pipelines and vector-store ingestion, so every experiment starts clean.</p>
-                <p class="card-metric"><strong>30%</strong> faster dev cycles</p>
+                <p>Upload a CSV or XLSX and pick a target column. It cleans the data, explores it, trains several models and ranks them in an HTML report you can download.</p>
+                <p class="card-metric"><strong>18</strong> models to compare</p>
                 <p class="card-links"><a href="https://github.com/Retrod18/Auto_ml_project" target="_blank" rel="noopener" data-cursor="Code">Code ↗</a></p>
               </div>
             </article>
@@ -189,7 +189,7 @@
       <header class="sec-head">
         <p class="label mono"><span>(05)</span> Retrieval-augmented</p>
         <h2 class="title" data-prox>Ask my resume anything.</h2>
-        <p class="sec-sub">A small RAG pipeline running in your browser: TF-IDF embeddings and cosine similarity over 20 passages of my resume, the same idea behind Bookwise ML. Watch the field ripple when it retrieves.</p>
+        <p class="sec-sub">A small RAG pipeline running in your browser: TF-IDF embeddings and cosine similarity over 20 passages of my resume. Watch the field ripple when it retrieves.</p>
       </header>
       <div class="console">
         <form class="console-form" id="ask-form" autocomplete="off">
